@@ -23,8 +23,12 @@ Welcome to the qallah-mini wiki!
 
 ***Q. 개발하면서 어려웠던 지점이나 개선하고 싶은 점***
 - 아무래도 인증(Authorization) 부분이 아니었나 싶습니다.
-JWT
-- accessToken 뿐만 아니라 refreshToken을 도입해서 개선하지 않을까 싶습니다.
+
+- 인증 구조
+
+| login.js의 LOGIN_REQUEST 요청 -> login saga가 axios 요청 -> server 측에서 jwt 토큰 발급과 함께 로그인한 유저의 정보 보냄 -> saga는 받고 token을 sessionStorage에 저장하고 유저 정보를 업데이트 한 뒤, LOGIN_SUCCESS 를 보냄 -> store가 state를 LOGIN_SUCCESS에 맞춰 리듀서를 통해 상태관리를 하고 프론트는 그 상태를 읽어 라우팅을 하거나 다른 조치를 취합니다! 
+
+JWT는 어렵지 않게 라이브러리를 발견할 수 있었고 바로 활용했습니다..
 
 ```js
 import express from 'express';
@@ -99,5 +103,8 @@ router.post('/', (req, res) => {
   }
 });
 ```
+
+- 이 코드를 어떻게 하면 개선할 수 있을까 고민해봤는데
+- accessToken 만 사용하고 있더라고요 그래서 refreshToken을 도입해서 만료 기한에 대한 부분을 개선하고 싶습니다.
 
 
